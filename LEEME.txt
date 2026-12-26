@@ -1,0 +1,34 @@
+WIKI DE GRAND TROPIC CITY - PAQUETE INSTALABLE
+==============================================
+
+Contenido: index.html (la app), manifest.webmanifest, sw.js (modo offline) e icons/.
+
+POR QUE HAY QUE ALOJARLA
+Una app instalable necesita una direccion https. No funciona abriendo index.html
+desde los archivos del telefono. Sube la carpeta a un alojamiento estatico gratuito:
+
+  Opcion A - Netlify Drop: entra a app.netlify.com/drop, arrastra la carpeta
+             descomprimida y te da una direccion https al momento.
+  Opcion B - GitHub Pages: crea un repositorio, sube estos archivos y activa Pages
+             en Settings > Pages.
+  (Los pasos exactos de estos servicios pueden cambiar con el tiempo.)
+
+INSTALAR EN ANDROID
+1. Abre la direccion en Chrome.
+2. Menu de tres puntos > "Instalar app" (o "Agregar a la pantalla de inicio").
+3. Abrela una vez con internet para que guarde todo. Despues funciona sin conexion.
+
+PASAR TUS DATOS
+Tus fichas actuales viven en la version anterior, no se mueven solas.
+1. En la version anterior: Respaldo > Exportar respaldo.
+2. En la app instalada: Respaldo > Importar respaldo y elige ese archivo.
+
+ACTUALIZAR LA APP
+Sube el nuevo index.html al mismo sitio. La app se actualiza sola la siguiente vez
+que la abras con internet (puede hacer falta abrirla dos veces).
+Si cambias la lista de archivos de sw.js, sube tambien el sw.js y cambia V ("gtc-wiki-v1").
+
+IMPORTANTE
+- Haz respaldos con frecuencia y guardalos fuera del telefono (Drive, PC).
+- Si borras los datos del sitio en Chrome, se borran las fichas.
+- Si cambias de direccion web, los datos NO viajan: usa el respaldo.

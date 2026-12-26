@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiki de Grand Tropic City</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#000;--ink:#f2f2f2;--mut:#9a9a9a;--a:#ff2e93;--b:#ff2e93;--c:#ff2e93;--line:#2a2a2a;--on:#000;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0}
+main{max-width:980px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+header.top h1{font-size:1.5rem;font-weight:800}
+button{font:inherit;cursor:pointer;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+button.pri{background:var(--a);border-color:var(--a);color:var(--on);font-weight:600}
+button.sm{min-height:36px;padding:4px 10px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:10px}
+.tile .th{flex:none;width:56px;height:56px;background:var(--line) center/cover;display:grid;place-items:center;font-size:1.4rem}
+.tile b{display:block}.tile small{color:var(--mut)}
+.badge{display:inline-block;font-size:.75rem;padding:1px 8px;background:var(--c);color:#000;font-weight:600}
+.ficha{display:grid;gap:16px}
+@media (min-width:760px){.ficha{grid-template-columns:1fr 320px}.info{order:2;align-self:start}}
+.info{background:var(--card);border:2px solid var(--a);overflow:hidden}
+.ib-t{background:var(--b);color:var(--on);padding:12px;text-align:center;font-size:1.25rem;font-weight:800}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px 8px 0}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:40px}
+.tabs button[aria-selected="true"]{border-bottom-color:var(--a);font-weight:600}
+.pic{margin:8px;aspect-ratio:3/4;background:var(--line);display:grid;place-items:center;overflow:hidden;color:var(--mut);text-align:center;padding:8px}
+.pic img{width:100%;height:100%;object-fit:contain}
+.cap{margin:0 12px 8px;color:var(--mut);font-size:.9rem;text-align:center}
+.row{padding:8px 12px;border-top:1px solid var(--line)}
+.row dt{font-weight:600;font-size:.85rem;color:var(--a)}.row dd{margin:0}
+.row input,.row textarea,.cap input,.body textarea,.nm,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);padding:6px 8px}
+.body details{background:var(--card);border:1px solid var(--line);margin-bottom:10px;padding:0 14px}
+.body summary{cursor:pointer;padding:12px 0;font:800 1.1rem "Bricolage Grotesque",sans-serif}
+.body .tx{padding-bottom:14px;white-space:pre-wrap;max-width:70ch}
+.body textarea{min-height:120px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+a{color:var(--a);text-underline-offset:3px}.miss{color:var(--mut);border-bottom:1px dashed var(--mut)}
+.btnlike{display:inline-flex;align-items:center;border:2px solid var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}.btnlike:focus-within{outline:3px solid var(--b);outline-offset:2px}.vh{position:absolute;opacity:0;width:1px;height:1px}
+.ge{stroke:var(--mut);stroke-width:1.5px}.gt{font-size:10px;fill:var(--a);stroke:#000;stroke-width:3px;paint-order:stroke;text-anchor:middle}.gn{fill:var(--card);stroke:var(--a);stroke-width:2px}.gl{font-size:11px;fill:var(--ink);stroke:#000;stroke-width:3px;paint-order:stroke;text-anchor:middle}.gnode{cursor:pointer}.gnode:focus-visible{outline:none}.gnode:focus-visible .gn,.gc .gn{stroke-width:4px}.gnode:focus-visible .gn{stroke:#fff}
+[hidden]{display:none!important}mark{background:var(--a);color:#000}input[type=search]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);padding:10px 12px;min-height:44px;margin-bottom:12px}
+.note{color:var(--mut);font-size:.9rem}
+@media print{.noprint,.tabs button:not([aria-selected="true"]){display:none}.ficha{grid-template-columns:1fr 300px}.info{order:2}details{break-inside:avoid}details>*{display:block}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main id="app"><p>Cargando…</p></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let db=null,fichas=[],cur=null,ver=0,edit=false,armed=false,memOnly=false,creando=false,filtro="todos",hist=[],rels=[];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const IC={personaje:"🦊",nacion:"🌎",ciudad:"🏙️",lugar:"📍",objeto:"🧰"},SG={personaje:"Personaje",nacion:"Nación",ciudad:"Ciudad",lugar:"Lugar puntual",objeto:"Objeto"},PL={personaje:"Personajes",nacion:"Naciones",ciudad:"Ciudades",lugar:"Lugares",objeto:"Objetos"};
+const tp=f=>f.tipo||"personaje";
+IC.vehiculo="🚗";IC.fabricante="🏭";SG.vehiculo="Vehículo";SG.fabricante="Fabricante";PL.vehiculo="Vehículos";PL.fabricante="Fabricantes";
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const find=n=>{n=norm(n.trim());return fichas.find(f=>norm(f.nombre)===n)||fichas.find(f=>norm(f.nombre).startsWith(n))};
+const rt=s=>esc(s).replace(/\[\[([^\]]+)\]\]/g,(m,n)=>{const f=find(n);return f?`<a href="#" data-act="go" data-id="${f.id}">${n}</a>`:`<span class="miss" title="Esta ficha aún no existe">${n}</span>`});
+const refs=f=>[...f.campos.map(c=>c[1]).concat(f.secs.map(s=>s.x)).join(" ").matchAll(/\[\[([^\]]+)\]\]/g)].map(m=>(find(m[1])||{}).id).filter(Boolean);
+const vincs=()=>{const mine=rels.filter(r=>r.a===cur.id||r.b===cur.id),ln=o=>`<a href="#" data-act="go" data-id="${o.id}">${esc(o.nombre)}</a>`;const items=mine.map(r=>{const o=fichas.find(f=>f.id===(r.a===cur.id?r.b:r.a));if(!o)return"";return edit?`<div class="row"><dt>${ln(o)} <button class="sm" data-act="delr" data-id="${r.id}">Quitar</button></dt><dd><input data-b="rt:${r.id}" list="tiposrel" value="${esc(r.tipo)}" placeholder="Tipo de vínculo" aria-label="Tipo de vínculo"><textarea rows="2" data-b="ro:${r.id}" placeholder="Origen del vínculo" aria-label="Origen">${esc(r.origen)}</textarea><textarea rows="2" data-b="rd:${r.id}" placeholder="Dinámica" aria-label="Dinámica">${esc(r.dim)}</textarea></dd></div>`:`<div class="row"><dt>${ln(o)} <span class="badge">${esc(r.tipo||"Vínculo")}</span></dt><dd>${[r.origen&&"<b>Origen:</b> "+rt(r.origen),r.dim&&rt(r.dim)].filter(Boolean).join("<br>")}</dd></div>`}).join("");if(!items&&!edit)return"";return `<details open><summary>Vínculos</summary><div style="padding-bottom:12px"><datalist id="tiposrel">${["Familia","Pareja","Amistad","Rivalidad","Compañeros de trabajo","Mentor y alumno","Vecinos","Enemigos"].map(o=>`<option value="${o}">`).join("")}</datalist>${items}${edit?`<div class="bar" style="margin-top:8px"><select id="relsel" style="flex:1;min-width:0" aria-label="Ficha a vincular">${fichas.filter(f=>f.id!==cur.id).map(f=>`<option value="${f.id}">${esc(f.nombre)}</option>`).join("")}</select><button class="sm" data-act="addr">+ Vínculo</button></div>`:""}</div></details>`};
+const mens=()=>{const b=fichas.filter(g=>g.id!==cur.id&&refs(g).includes(cur.id));return b.length?`<details open><summary>Mencionada en</summary><div class="tx">${b.map(g=>`<a href="#" data-act="go" data-id="${g.id}">${esc(g.nombre)}</a>`).join(" · ")}</div></details>`:""};
+const TPL={
+ personaje:{n:"Nuevo personaje",v:["Base"],c:["Nombre legal","Especie","Edad","Estatura","Ocupación","Residencia","Alineación","Estado"],s:["Apariencia","Personalidad","Historia","Relaciones"]},
+ nacion:{n:"Nueva nación",v:["Bandera","Mapa"],c:["Capital","Ubicación en el mundo","Población","Gobierno","Idiomas","Moneda","Clima y geografía","Ciudades principales","Aliados y rivales"],s:["Descripción","Geografía y clima","Historia","Cultura","Política y economía","Relaciones exteriores","Gags y ganchos"]},
+ ciudad:{n:"Nueva ciudad",v:["Día","Noche"],c:["Nación","Población y tamaño","Clima","Altura típica","Transporte","Orientación","Economía","Lugares destacados"],s:["Descripción","Ambiente y estética","Historia","Moverse por la ciudad","Barrios y zonas","Gags y ganchos"]},
+ lugar:{n:"Nuevo lugar",v:["Día","Noche"],c:["Ubicado en","Tipo de lugar","Altura típica","Cómo llegar","Referencia visual","Cerca de","Horario","Quién lo frecuenta"],s:["Descripción","Ambiente","Historia","Direcciones vagas","Gags y ganchos"]},
+ objeto:{n:"Nuevo objeto",v:["Base"],c:["Tipo","Dueño actual","Origen","Función","Material","Ubicación","Rareza","Estado"],s:["Descripción","Historia","Uso y poderes","Curiosidades"]}};
+TPL.vehiculo={n:"Nuevo vehículo",v:["Exterior","Interior"],c:["Fabricante","Modelo","Año","Tipo","Motor","Potencia","Velocidad máxima","Capacidad","Precio","Dueño notable"],s:["Descripción","Diseño","Historia","Rendimiento","Presencia en el mundo","Gags y ganchos"]};
+TPL.fabricante={n:"Nuevo fabricante",v:["Logo"],c:["Sede","Nación de origen","Fundación","Especialidad","Eslogan","Modelos destacados","Rivales"],s:["Descripción","Historia","Filosofía de diseño","Modelos","Gags y ganchos"]};
+const HINT={"Direcciones vagas":"Ej.: «Frente al neón del karaoke, el portón verde.»"};
+const nueva=t=>{const p=TPL[t];return{id:uid(),tipo:t,nombre:p.n,canon:"borrador",vers:p.v.map(n=>({n,img:"",d:""})),campos:p.c.map(k=>[k,""]),secs:p.s.map(x=>({t:x,x:""})),updatedAt:Date.now()}};
+const seed=()=>[
+{id:uid(),nombre:"Lyna The Vixen",canon:"canon",vers:[{n:"Base",img:"",d:"Chaleco tipo bolero, camiseta elástica y falda a juego."},{n:"Taller",img:"",d:"Añade aquí la versión de trabajo."}],
+ campos:[["Nombre legal","Lyna Vessari"],["Especie","Zorra Mobian"],["Edad","19 años"],["Estatura","1,70 m"],["Ocupación","Diseñadora independiente, The Fashion Rebels"],["Residencia","Grand Tropic City"],["Alineación","Neutral Good"]],
+ secs:[{t:"Personalidad",x:"Refinada, educada y algo chill. Pasa horas scrolleando memes y se enoja solo por temas de moda."},{t:"Historia",x:"Heredera de CANIDAE que prefirió fundar su propia marca."},{t:"Relaciones",x:"Compañera de piso y mejor amiga de Melissa."}],updatedAt:Date.now()},
+{id:uid(),nombre:"Melissa “The Overload”",canon:"canon",vers:[{n:"Base",img:"",d:""}],
+ campos:[["Nombre legal","Melissa Powerline"],["Especie","Erizo"],["Edad","20 años"],["Estatura","1,60 m"],["Ocupación","Colaboradora de diseño (punk)"],["Residencia","Grand Tropic City"],["Rol","Antihéroe"]],
+ secs:[{t:"Personalidad",x:"Directa y sin filtros, despistada con lo práctico y bastante coqueta."},{t:"Historia",x:"Hija biológica de Seethe, criada por la familia de Lenay."}],updatedAt:Date.now()}];
+const seed2=()=>[
+{id:uid(),tipo:"lugar",nombre:"Mercado Central de la Luna",canon:"canon",vers:[{n:"Día",img:"",d:""},{n:"Noche",img:"",d:""}],
+ campos:[["Tipo de lugar","Mercado 24 horas"],["Altura típica","Baja"],["Cómo llegar","Preguntando; cada quien señala un camino distinto"],["Horario","Siempre abierto"]],
+ secs:[{t:"Descripción",x:"Punto de encuentro neutral a cualquier hora."},{t:"Direcciones vagas",x:"“Ve hacia la torre morada y pregunta.”"}],updatedAt:Date.now()},
+{id:uid(),tipo:"objeto",nombre:"Letrero de Los Neones",canon:"canon",vers:[{n:"Base",img:"",d:""}],
+ campos:[["Tipo","Letrero / hito"],["Ubicación","Los Neones"],["Estado","Funciona a medias"]],
+ secs:[{t:"Historia",x:"Un letrero famoso que le dio nombre al barrio. Hoy funciona a medias, y el barrio puede no tener ni un neón."}],updatedAt:Date.now()}];
+const seed3=()=>[
+{id:uid(),tipo:"nacion",nombre:"United Federation",canon:"borrador",vers:[{n:"Bandera",img:"",d:""},{n:"Mapa",img:"",d:""}],
+ campos:[["Ciudades principales","Grand Tropic City (la más grande)"]],
+ secs:[{t:"Descripción",x:"Federación a la que pertenece GTC. Falta definir su capital, gobierno e historia."}],updatedAt:Date.now()},
+{id:uid(),tipo:"ciudad",nombre:"Grand Tropic City",canon:"canon",vers:[{n:"Día",img:"",d:""},{n:"Noche",img:"",d:""}],
+ campos:[["Nación","United Federation"],["Población y tamaño","150 a 250 millones; unos 33.000 km²"],["Clima","Tropical, con microclimas de una punta a otra"],["Altura típica","Variable: torres de vidrio a casas bajas"],["Transporte","Tren elevado, autopistas elevadas, micros, mototaxis y drones"],["Orientación","Por referencias; casi no hay carteles de calle"]],
+ secs:[{t:"Descripción",x:"La ciudad más grande de la United Federation. Sin distritos ni zonificación: nadie la conoce entera."}],updatedAt:Date.now()}];
+
+function open(){return new Promise((ok,no)=>{try{const r=indexedDB.open("gtc-wiki",1);r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+const getAll=()=>new Promise((ok,no)=>{const q=db.transaction("f").objectStore("f").getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+function save(f){f.updatedAt=Date.now();if(!db)return;try{db.transaction("f","readwrite").objectStore("f").put(f)}catch(e){memOnly=true}}
+function drop(id){fichas=fichas.filter(f=>f.id!==id);if(db)try{db.transaction("f","readwrite").objectStore("f").delete(id)}catch(e){}}
+
+function lista(){
+ cur=null;edit=false;hist=[];
+ $("#app").innerHTML=`<header class="top"><h1>🌴 Wiki de GTC</h1><span><button data-act="grafo" data-id="">Mapa</button> <button class="pri" data-act="menu">${creando?"Cancelar":"Nueva ficha"}</button></span></header>
+ ${creando?`<div class="bar">${Object.keys(SG).map(t=>`<button data-act="nueva" data-t="${t}">${IC[t]} ${SG[t]}</button>`).join("")}</div>`:""}
+ <div class="tabs" role="tablist" style="justify-content:flex-start;padding:0 0 12px">${["todos",...Object.keys(PL)].map(t=>`<button role="tab" aria-selected="${t===filtro}" data-act="filtro" data-t="${t}">${t==="todos"?"Todo":PL[t]}</button>`).join("")}</div>
+ ${memOnly?'<p class="note">El almacenamiento no está disponible: los cambios se pierden al cerrar.</p>':""}
+ <input type="search" id="q" placeholder="Buscar en todas las fichas…" aria-label="Buscar" value="${esc(busca)}"><div id="sres">${resBusca()}</div>
+ <div class="grid" id="gr"${busca.trim()?" hidden":""}>${fichas.filter(f=>filtro==="todos"||tp(f)===filtro).map(f=>`<button class="tile" data-act="ver" data-id="${f.id}"><span class="th" style="${f.vers[0].img?`background-image:url(${f.vers[0].th||f.vers[0].img})`:""}">${f.vers[0].img?"":IC[tp(f)]}</span><span><b>${esc(f.nombre)}</b><small>${esc((f.campos.find(c=>["Especie","Tipo de lugar","Tipo"].includes(c[0]))||[])[1]||SG[tp(f)])}</small> <span class="badge">${f.canon}</span></span></button>`).join("")||'<p class="note">Aún no hay fichas. Crea la primera.</p>'}</div>
+ ${respaldo()}`;
+}
+
+function ficha(){
+ const f=cur,v=f.vers[ver]||f.vers[0];
+ const filas=f.campos.filter(c=>edit||c[1]).map((c,i)=>edit?
+  `<div class="row"><dt><input data-b="ck:${i}" value="${esc(c[0])}" aria-label="Nombre del campo"></dt><dd><textarea rows="2" data-b="cv:${i}" aria-label="Valor">${esc(c[1])}</textarea></dd></div>`:
+  `<div class="row"><dt>${esc(c[0])}</dt><dd>${rt(c[1])}</dd></div>`).join("");
+ $("#app").innerHTML=`<div class="bar noprint"><button data-act="${hist.length?"back":"lista"}">← ${hist.length?"Atrás":"Fichas"}</button><button class="${edit?"pri":""}" data-act="edit">${edit?"Listo":"Editar"}</button>${edit?"":`<button data-act="grafo" data-id="${f.id}">Mapa</button>`}${edit?`<button data-act="del">${armed?"¿Seguro? Tocar otra vez":"Eliminar ficha"}</button>`:""}</div>
+ <article class="ficha"><aside class="info">
+  <div class="ib-t">${edit?`<input class="nm" data-b="nombre" value="${esc(f.nombre)}" aria-label="Nombre">`:esc(f.nombre)}</div>
+  <div class="tabs" role="tablist">${f.vers.map((x,i)=>`<button role="tab" aria-selected="${i===ver}" data-act="tab" data-i="${i}">${esc(x.n||"Versión")}</button>`).join("")}${edit?'<button class="sm" data-act="addv">+ Versión</button>':""}</div>
+  <div class="pic">${v.img?`<img src="${v.img}" alt="${esc(f.nombre)}, versión ${esc(v.n)}">`:"Sin imagen"}</div>
+  ${edit?`<div class="cap"><input data-b="vn" value="${esc(v.n)}" aria-label="Nombre de la versión"><br><br><input type="file" accept="image/*" data-file="1" aria-label="Elegir imagen"><br><br><input data-b="vd" value="${esc(v.d)}" placeholder="Descripción de la versión"><br><br><select data-b="canon" aria-label="Estado de canon">${["borrador","canon","descartado"].map(o=>`<option${o===f.canon?" selected":""}>${o}</option>`).join("")}</select></div>`:(v.d?`<p class="cap">${esc(v.d)}</p>`:"")}
+  <dl style="margin:0">${filas}</dl>${edit?'<div class="row"><button class="sm" data-act="addc">+ Campo</button></div>':""}
+ </aside>
+ <div class="body">${f.secs.map((s,i)=>`<details open><summary>${edit?`<input class="nm" data-b="st:${i}" value="${esc(s.t)}" aria-label="Título de la sección">`:esc(s.t)}</summary>${edit?`<textarea data-b="sx:${i}" aria-label="Texto" placeholder="${esc(HINT[s.t]||"")}">${esc(s.x)}</textarea>`:`<div class="tx">${rt(s.x)||'<span class="note">Sin texto todavía.</span>'}</div>`}</details>`).join("")}
+  ${edit?'<button data-act="adds">+ Sección</button> <p class="note">Escribe [[Nombre]] para enlazar a otra ficha.</p>':""}
+  ${vincs()}
+  ${edit?"":mens()}
+  <p class="noprint"><button data-act="print">Imprimir / guardar como PDF</button></p></div></article>`;
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act;if(t.tagName==="A")e.preventDefault();
+ if(a==="print"){window.print();return}
+ if(a==="exp"){exportar();return}
+ if(a==="grafo"){gcentro=t.dataset.id||null;grafo();return}
+ if(a==="gg"){hist=["#grafo"];cur=fichas.find(f=>f.id===t.dataset.id);ver=0;edit=false;armed=false;ficha();scrollTo(0,0);return}
+ if(a==="menu"){creando=!creando;lista();return}
+ if(a==="filtro"){filtro=t.dataset.t;lista();return}
+ if(a==="nueva"){creando=false;cur=nueva(t.dataset.t);fichas.push(cur);save(cur);ver=0;edit=true;ficha();return}
+ if(a==="ver"||a==="go"){if(a==="go"&&cur)hist.push(cur.id);else hist=[];cur=fichas.find(f=>f.id===t.dataset.id);ver=0;edit=false;armed=false;ficha();scrollTo(0,0);return}
+ if(a==="back"){const h=hist.pop();if(h==="#grafo"){grafo();return}cur=fichas.find(f=>f.id===h);ver=0;edit=false;armed=false;ficha();scrollTo(0,0);return}
+ if(a==="lista"){lista();return}
+ if(!cur)return;
+ if(a==="edit"){edit=!edit;armed=false}
+ if(a==="tab")ver=+t.dataset.i;
+ if(a==="addv"){cur.vers.push({n:"Nueva versión",img:"",d:""});ver=cur.vers.length-1;save(cur)}
+ if(a==="addc"){cur.campos.push(["Campo",""]);save(cur)}
+ if(a==="addr"){const o=$("#relsel");if(o&&o.value){const r={id:uid(),kind:"rel",a:cur.id,b:o.value,tipo:"",origen:"",dim:"",updatedAt:Date.now()};rels.push(r);save(r)}}
+ if(a==="delr"){rels=rels.filter(r=>r.id!==t.dataset.id);drop(t.dataset.id)}
+ if(a==="adds"){cur.secs.push({t:"Nueva sección",x:""});save(cur)}
+ if(a==="del"){if(armed){rels.filter(r=>r.a===cur.id||r.b===cur.id).forEach(r=>drop(r.id));rels=rels.filter(r=>r.a!==cur.id&&r.b!==cur.id);drop(cur.id);lista();return}armed=true}
+ ficha();
+});
+document.addEventListener("input",e=>{
+ const t=e.target,b=t.dataset.b;if(!b||!cur)return;const[k,i]=b.split(":");const v=cur.vers[ver],R=rels.find(r=>r.id===i);
+ ({nombre:()=>cur.nombre=t.value,ck:()=>cur.campos[i][0]=t.value,cv:()=>cur.campos[i][1]=t.value,st:()=>cur.secs[i].t=t.value,sx:()=>cur.secs[i].x=t.value,vn:()=>v.n=t.value,vd:()=>v.d=t.value,canon:()=>cur.canon=t.value,rt:()=>R.tipo=t.value,ro:()=>R.origen=t.value,rd:()=>R.dim=t.value})[k]();if(R){save(R);return}
+ save(cur);
+});
+document.addEventListener("change",e=>{
+ const t=e.target;if(!t.dataset.file||!t.files[0]||!cur)return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);const fc=cur,vv=fc.vers[ver];vv.img=c.toDataURL("image/webp",.85);save(fc);ficha();mini(vv.img).then(t=>{vv.th=t;save(fc)})};im.src=r.result};r.readAsDataURL(t.files[0]);
+});
+
+let gcentro=null;
+function grafo(){
+ cur=null;edit=false;hist=[];creando=false;
+ const W=400,H=560,ok=id=>fichas.some(f=>f.id===id),vs=rels.filter(r=>ok(r.a)&&ok(r.b)),ids=new Set();
+ if(gcentro&&!ok(gcentro))gcentro=null;
+ if(gcentro){ids.add(gcentro);vs.forEach(r=>{if(r.a===gcentro)ids.add(r.b);if(r.b===gcentro)ids.add(r.a)})}else vs.forEach(r=>{ids.add(r.a);ids.add(r.b)});
+ const ns=[...ids].map(id=>({id,f:fichas.find(f=>f.id===id)})),ix=id=>ns.findIndex(n=>n.id===id),es=vs.filter(r=>ids.has(r.a)&&ids.has(r.b)),k=ns.length;
+ ns.forEach((n,i)=>{n.fijo=n.id===gcentro;const a=i/k*6.283;n.x=n.fijo?W/2:W/2+Math.cos(a)*120;n.y=n.fijo?H/2:H/2+Math.sin(a)*150;n.vx=n.vy=0});
+ const E=es.map(r=>[ix(r.a),ix(r.b)]),cl=v=>Math.max(-8,Math.min(8,v));
+ for(let it=0;it<300;it++){
+  for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){const A=ns[i],B=ns[j];let dx=A.x-B.x,dy=A.y-B.y,d=Math.hypot(dx,dy)||1,f=3000/(d*d);A.vx+=dx/d*f;A.vy+=dy/d*f;B.vx-=dx/d*f;B.vy-=dy/d*f}
+  E.forEach(([i,j])=>{const A=ns[i],B=ns[j];let dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,f=(d-120)*.02;A.vx+=dx/d*f;A.vy+=dy/d*f;B.vx-=dx/d*f;B.vy-=dy/d*f});
+  ns.forEach(n=>{if(n.fijo)return;n.vx+=(W/2-n.x)*.005;n.vy+=(H/2-n.y)*.005;n.x=Math.min(W-40,Math.max(40,n.x+cl(n.vx)));n.y=Math.min(H-50,Math.max(40,n.y+cl(n.vy)));n.vx*=.6;n.vy*=.6})}
+ const cn=gcentro?fichas.find(f=>f.id===gcentro):null;
+ $("#app").innerHTML=`<div class="bar noprint"><button data-act="lista">← Fichas</button><button class="${cn?"":"pri"}" data-act="grafo" data-id="">Todo</button>${cn?`<button class="pri" data-act="grafo" data-id="${cn.id}">Centrado: ${esc(cn.nombre)}</button>`:""}</div>
+ ${k?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de vínculos" style="width:100%;max-height:75vh;background:var(--card);border:1px solid var(--line)"><defs>${ns.filter(n=>n.f.vers[0].img).map(n=>`<clipPath id="c${n.id}"><circle cx="${n.x}" cy="${n.y}" r="24"/></clipPath>`).join("")}</defs>${es.map(r=>{const a=ns[ix(r.a)],b=ns[ix(r.b)];return `<line class="ge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/><text class="gt" x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2}">${esc(r.tipo||"Vínculo")}</text>`}).join("")}${ns.map(n=>`<g class="gnode${n.id===gcentro?" gc":""}" data-act="gg" data-id="${n.id}" tabindex="0" role="link" aria-label="${esc(n.f.nombre)}"><circle class="gn" cx="${n.x}" cy="${n.y}" r="26"/>${n.f.vers[0].img?`<image href="${n.f.vers[0].th||n.f.vers[0].img}" x="${n.x-24}" y="${n.y-24}" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${n.id})"/>`:`<text x="${n.x}" y="${n.y+7}" text-anchor="middle" font-size="20">${IC[tp(n.f)]}</text>`}<text class="gl" x="${n.x}" y="${n.y+42}">${esc(n.f.nombre.length>16?n.f.nombre.slice(0,15)+"…":n.f.nombre)}</text></g>`).join("")}</svg><p class="note">Toca un nodo para abrir su ficha. Para centrar el mapa en alguien, usa el botón Mapa dentro de su ficha.</p>`:'<p class="note">Todavía no hay vínculos. En una ficha, toca Editar y agrega uno en la sección Vínculos.</p>'}`}
+document.addEventListener("keydown",e=>{const t=e.target;if(e.key==="Enter"&&t.getAttribute&&t.getAttribute("role")==="link"&&t.dataset.act)t.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+const mini=src=>new Promise(ok=>{const im=new Image();im.onload=()=>{const s=160,c=document.createElement("canvas");c.width=c.height=s;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)*.2,m,m,0,0,s,s);ok(c.toDataURL("image/webp",.8))};im.onerror=()=>ok("");im.src=src});
+async function minis(){for(const f of fichas)for(const v of f.vers)if(v.img&&!v.th){v.th=await mini(v.img);if(v.th)putRaw(f)}}
+let busca="";
+const ctx=(s,q)=>{const i=norm(s).indexOf(q);if(i<0)return null;const a=Math.max(0,i-25),b=Math.min(s.length,i+q.length+45);return(a?"…":"")+esc(s.slice(a,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length,b))+(b<s.length?"…":"")};
+const tile=(f,sn)=>`<button class="tile" data-act="ver" data-id="${f.id}"><span class="th" style="${f.vers[0].img?`background-image:url(${f.vers[0].th||f.vers[0].img})`:""}">${f.vers[0].img?"":IC[tp(f)]}</span><span><b>${esc(f.nombre)}</b> <span class="badge">${SG[tp(f)]}</span><small style="display:block">${sn}</small></span></button>`;
+const resBusca=()=>{const q=norm(busca.trim());if(!q)return"";
+ const out=fichas.map(f=>{const src=[["Nombre",f.nombre],...f.campos.map(c=>[c[0],c[1]]),...f.secs.flatMap(s=>[[s.t,s.t],[s.t,s.x]]),...f.vers.map(v=>["Versión "+v.n,v.d]),...rels.filter(r=>r.a===f.id||r.b===f.id).flatMap(r=>[["Vínculo",r.tipo],["Vínculo",r.origen],["Vínculo",r.dim]]),["Tipo",SG[tp(f)]]];
+  for(let i=0;i<src.length;i++){const k=src[i][0],v=src[i][1],c=v&&ctx(v,q);if(c)return{f,r:i?1:0,sn:(i?`<b>${esc(k)}:</b> `:"")+c}}return null}).filter(Boolean).sort((a,b)=>a.r-b.r);
+ return out.length?`<p class="note">${out.length} resultado(s)</p><div class="grid">${out.map(o=>tile(o.f,o.sn)).join("")}</div>`:'<p class="note">Sin resultados.</p>'};
+document.addEventListener("input",e=>{const t=e.target;if(t.id!=="q")return;busca=t.value;$("#sres").innerHTML=resBusca();$("#gr").hidden=!!busca.trim()});
+let msg="";
+const stamp=()=>new Date().toISOString().slice(0,10);
+const putRaw=x=>{if(db)try{db.transaction("f","readwrite").objectStore("f").put(x)}catch(e){}};
+const respaldo=()=>{let u="";try{u=localStorage.getItem("gtc-bk")||""}catch(e){}const m=msg;msg="";
+ return `<section style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px"><h2 style="font-size:1.1rem;margin-bottom:8px">Respaldo</h2><p class="note">${u?`Último respaldo: ${u}.`:"Aún no has exportado ningún respaldo."} Guarda el archivo fuera del navegador (Drive, tu PC): si se borran los datos del navegador, es tu única copia.</p>${m?`<p role="status"><b>${esc(m)}</b></p>`:""}<div class="bar"><button class="pri" data-act="exp">Exportar respaldo</button><label class="btnlike"><input class="vh" type="file" accept=".json,application/json" data-imp="1">Importar respaldo</label></div></section>`};
+async function exportar(){
+ try{const blob=new Blob([JSON.stringify({app:"gtc-wiki",v:1,fecha:new Date().toISOString(),fichas,rels},(k,v)=>k==="th"?undefined:v)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`gtc-wiki-respaldo-${stamp()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ try{localStorage.setItem("gtc-bk",stamp())}catch(e){}msg="Respaldo guardado en tus descargas."}
+ catch(e){msg="No se pudo guardar el respaldo."}
+ lista()}
+function importar(file){const r=new FileReader();r.onload=async()=>{try{const j=JSON.parse(r.result);if(j.app!=="gtc-wiki"||!Array.isArray(j.fichas))throw 0;let n=0;
+ for(const x of [...j.fichas,...(j.rels||[])]){if(!x||!x.id)continue;const list=x.kind==="rel"?rels:fichas,i=list.findIndex(y=>y.id===x.id);
+ if(i<0){list.push(x);n++;putRaw(x)}else if((x.updatedAt||0)>(list[i].updatedAt||0)){list[i]=x;n++;putRaw(x)}}
+ msg=`Importado: ${n} elemento(s) nuevos o actualizados.`}catch(e){msg="Ese archivo no parece un respaldo válido."}await minis();lista()};r.readAsText(file)}
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.imp&&t.files[0]){importar(t.files[0]);t.value=""}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(async()=>{
+ try{db=await open();fichas=await getAll();rels=fichas.filter(x=>x.kind==="rel");fichas=fichas.filter(x=>x.kind!=="rel");if(!fichas.length){fichas=seed();fichas.forEach(save)}}
+ catch(e){memOnly=true;db=null;fichas=seed()}
+ try{if(!localStorage.getItem("gtc-s2")){seed2().forEach(f=>{fichas.push(f);save(f)});localStorage.setItem("gtc-s2","1")}}catch(e){}
+ try{if(!localStorage.getItem("gtc-s3")){seed3().forEach(f=>{fichas.push(f);save(f)});localStorage.setItem("gtc-s3","1")}}catch(e){}
+ try{if(!localStorage.getItem("gtc-r1")){const a=find("Lyna"),b=find("Melissa");if(a&&b&&!rels.length){const r={id:uid(),kind:"rel",a:a.id,b:b.id,tipo:"Amistad",origen:"",dim:"Mejores amigas y compañeras de piso. Melissa busca su cercanía de forma natural y frecuente.",updatedAt:Date.now()};rels.push(r);save(r)}localStorage.setItem("gtc-r1","1")}}catch(e){}
+ await minis();
+ lista();
+})();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
