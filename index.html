@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wiki de Grand Tropic City</title>
 <meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -57,6 +58,8 @@ a{color:var(--a);text-underline-offset:3px}.miss{color:var(--mut);border-bottom:
 <main id="app"><p>Cargando…</p></main>
 <script>
 const $=s=>document.querySelector(s);
+const RO=document.documentElement.dataset.modo==="lectura";
+let fechaCat="";
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let db=null,fichas=[],cur=null,ver=0,edit=false,armed=false,memOnly=false,creando=false,filtro="todos",hist=[],rels=[];
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -103,18 +106,18 @@ const seed3=()=>[
 
 function open(){return new Promise((ok,no)=>{try{const r=indexedDB.open("gtc-wiki",1);r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 const getAll=()=>new Promise((ok,no)=>{const q=db.transaction("f").objectStore("f").getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
-function save(f){f.updatedAt=Date.now();if(!db)return;try{db.transaction("f","readwrite").objectStore("f").put(f)}catch(e){memOnly=true}}
+function save(f){if(RO)return;f.updatedAt=Date.now();if(!db)return;try{db.transaction("f","readwrite").objectStore("f").put(f)}catch(e){memOnly=true}}
 function drop(id){fichas=fichas.filter(f=>f.id!==id);if(db)try{db.transaction("f","readwrite").objectStore("f").delete(id)}catch(e){}}
 
 function lista(){
  cur=null;edit=false;hist=[];
- $("#app").innerHTML=`<header class="top"><h1>🌴 Wiki de GTC</h1><span><button data-act="grafo" data-id="">Mapa</button> <button class="pri" data-act="menu">${creando?"Cancelar":"Nueva ficha"}</button></span></header>
+ $("#app").innerHTML=`<header class="top"><h1>🌴 Wiki de GTC</h1><span><button data-act="grafo" data-id="">Mapa</button> ${RO?"":`<button class="pri" data-act="menu">${creando?"Cancelar":"Nueva ficha"}</button>`}</span></header>
  ${creando?`<div class="bar">${Object.keys(SG).map(t=>`<button data-act="nueva" data-t="${t}">${IC[t]} ${SG[t]}</button>`).join("")}</div>`:""}
  <div class="tabs" role="tablist" style="justify-content:flex-start;padding:0 0 12px">${["todos",...Object.keys(PL)].map(t=>`<button role="tab" aria-selected="${t===filtro}" data-act="filtro" data-t="${t}">${t==="todos"?"Todo":PL[t]}</button>`).join("")}</div>
  ${memOnly?'<p class="note">El almacenamiento no está disponible: los cambios se pierden al cerrar.</p>':""}
  <input type="search" id="q" placeholder="Buscar en todas las fichas…" aria-label="Buscar" value="${esc(busca)}"><div id="sres">${resBusca()}</div>
- <div class="grid" id="gr"${busca.trim()?" hidden":""}>${fichas.filter(f=>filtro==="todos"||tp(f)===filtro).map(f=>`<button class="tile" data-act="ver" data-id="${f.id}"><span class="th" style="${f.vers[0].img?`background-image:url(${f.vers[0].th||f.vers[0].img})`:""}">${f.vers[0].img?"":IC[tp(f)]}</span><span><b>${esc(f.nombre)}</b><small>${esc((f.campos.find(c=>["Especie","Tipo de lugar","Tipo"].includes(c[0]))||[])[1]||SG[tp(f)])}</small> <span class="badge">${f.canon}</span></span></button>`).join("")||'<p class="note">Aún no hay fichas. Crea la primera.</p>'}</div>
- ${respaldo()}`;
+ <div class="grid" id="gr"${busca.trim()?" hidden":""}>${fichas.filter(f=>filtro==="todos"||tp(f)===filtro).map(f=>`<button class="tile" data-act="ver" data-id="${f.id}"><span class="th" style="${f.vers[0].img?`background-image:url(${f.vers[0].th||f.vers[0].img})`:""}">${f.vers[0].img?"":IC[tp(f)]}</span><span><b>${esc(f.nombre)}</b><small>${esc((f.campos.find(c=>["Especie","Tipo de lugar","Tipo"].includes(c[0]))||[])[1]||SG[tp(f)])}</small> <span class="badge">${f.canon}</span></span></button>`).join("")||'<p class="note">'+(RO?"El catálogo está vacío o no se pudo cargar.":"Aún no hay fichas. Crea la primera.")+'</p>'}</div>
+ ${RO?pie():respaldo()}`;
 }
 
 function ficha(){
@@ -122,7 +125,7 @@ function ficha(){
  const filas=f.campos.filter(c=>edit||c[1]).map((c,i)=>edit?
   `<div class="row"><dt><input data-b="ck:${i}" value="${esc(c[0])}" aria-label="Nombre del campo"></dt><dd><textarea rows="2" data-b="cv:${i}" aria-label="Valor">${esc(c[1])}</textarea></dd></div>`:
   `<div class="row"><dt>${esc(c[0])}</dt><dd>${rt(c[1])}</dd></div>`).join("");
- $("#app").innerHTML=`<div class="bar noprint"><button data-act="${hist.length?"back":"lista"}">← ${hist.length?"Atrás":"Fichas"}</button><button class="${edit?"pri":""}" data-act="edit">${edit?"Listo":"Editar"}</button>${edit?"":`<button data-act="grafo" data-id="${f.id}">Mapa</button>`}${edit?`<button data-act="del">${armed?"¿Seguro? Tocar otra vez":"Eliminar ficha"}</button>`:""}</div>
+ $("#app").innerHTML=`<div class="bar noprint"><button data-act="${hist.length?"back":"lista"}">← ${hist.length?"Atrás":"Fichas"}</button>${RO?"":`<button class="${edit?"pri":""}" data-act="edit">${edit?"Listo":"Editar"}</button>`}${edit?"":`<button data-act="grafo" data-id="${f.id}">Mapa</button>`}${edit?`<button data-act="del">${armed?"¿Seguro? Tocar otra vez":"Eliminar ficha"}</button>`:""}</div>
  <article class="ficha"><aside class="info">
   <div class="ib-t">${edit?`<input class="nm" data-b="nombre" value="${esc(f.nombre)}" aria-label="Nombre">`:esc(f.nombre)}</div>
   <div class="tabs" role="tablist">${f.vers.map((x,i)=>`<button role="tab" aria-selected="${i===ver}" data-act="tab" data-i="${i}">${esc(x.n||"Versión")}</button>`).join("")}${edit?'<button class="sm" data-act="addv">+ Versión</button>':""}</div>
@@ -140,6 +143,8 @@ function ficha(){
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act;if(t.tagName==="A")e.preventDefault();
  if(a==="print"){window.print();return}
+ if(a==="si18"){try{localStorage.setItem("gtc-18","1")}catch(e){}lista();return}
+ if(a==="pub"&&!RO){publicar();return}
  if(a==="exp"){exportar();return}
  if(a==="grafo"){gcentro=t.dataset.id||null;grafo();return}
  if(a==="gg"){hist=["#grafo"];cur=fichas.find(f=>f.id===t.dataset.id);ver=0;edit=false;armed=false;ficha();scrollTo(0,0);return}
@@ -150,7 +155,7 @@ document.addEventListener("click",e=>{
  if(a==="back"){const h=hist.pop();if(h==="#grafo"){grafo();return}cur=fichas.find(f=>f.id===h);ver=0;edit=false;armed=false;ficha();scrollTo(0,0);return}
  if(a==="lista"){lista();return}
  if(!cur)return;
- if(a==="edit"){edit=!edit;armed=false}
+ if(a==="edit"&&!RO){edit=!edit;armed=false}
  if(a==="tab")ver=+t.dataset.i;
  if(a==="addv"){cur.vers.push({n:"Nueva versión",img:"",d:""});ver=cur.vers.length-1;save(cur)}
  if(a==="addc"){cur.campos.push(["Campo",""]);save(cur)}
@@ -199,11 +204,37 @@ const resBusca=()=>{const q=norm(busca.trim());if(!q)return"";
   for(let i=0;i<src.length;i++){const k=src[i][0],v=src[i][1],c=v&&ctx(v,q);if(c)return{f,r:i?1:0,sn:(i?`<b>${esc(k)}:</b> `:"")+c}}return null}).filter(Boolean).sort((a,b)=>a.r-b.r);
  return out.length?`<p class="note">${out.length} resultado(s)</p><div class="grid">${out.map(o=>tile(o.f,o.sn)).join("")}</div>`:'<p class="note">Sin resultados.</p>'};
 document.addEventListener("input",e=>{const t=e.target;if(t.id!=="q")return;busca=t.value;$("#sres").innerHTML=resBusca();$("#gr").hidden=!!busca.trim()});
+async function cargarCatalogo(){try{const r=await fetch("datos.json",{cache:"no-cache"});if(!r.ok)throw 0;const j=await r.json();fichas=j.fichas||[];rels=j.rels||[];fechaCat=j.fecha||""}catch(e){fichas=[];rels=[]}}
+const pie=()=>`<p class="note" style="margin-top:24px">Solo lectura${fechaCat?` · catálogo del ${esc(fechaCat.slice(0,10))}`:""}.</p>`;
+function entrar(){let ok=false;try{ok=!!localStorage.getItem("gtc-18")}catch(e){}
+ if(ok)lista();else $("#app").innerHTML=`<header class="top"><h1>🌴 Wiki de GTC</h1></header><p>Este catálogo contiene material para mayores de 18 años.</p><button class="pri" data-act="si18">Tengo 18 años o más</button>`}
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+ const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+ for(const f of files){const nm=enc.encode(f.n),c=crc(f.d),L=f.d.length,h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,L,true);h.setUint32(22,L,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,f.d);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,L,true);e.setUint32(24,L,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+L}
+ const cs=cd.reduce((a,b)=>a+b.length,0),end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(end.buffer)],{type:"application/zip"})}
+async function armarCatalogo(){await minis();
+ const enc=new TextEncoder(),files=[],ext=u=>/image\/png/.test(u)?"png":/image\/jpeg/.test(u)?"jpg":"webp",bin=u=>Uint8Array.from(atob(u.split(",")[1]),c=>c.charCodeAt(0));
+ const fs=JSON.parse(JSON.stringify(fichas.filter(f=>f.canon==="canon"))),ids=new Set(fs.map(f=>f.id));
+ fs.forEach(f=>{f.secs=f.secs.filter(s=>!/^(notas?\s+)?privad/i.test(s.t));f.vers.forEach((v,i)=>{
+  if(v.img&&v.img.startsWith("data:")){const b=`img/${f.id}-${i}`,e=ext(v.img);files.push({n:`${b}.${e}`,d:bin(v.img)});v.img=`${b}.${e}`;
+   if(v.th&&v.th.startsWith("data:")){const t=`${b}-t.${ext(v.th)}`;files.push({n:t,d:bin(v.th)});v.th=t}else delete v.th}})});
+ files.unshift({n:"datos.json",d:enc.encode(JSON.stringify({app:"gtc-wiki",v:1,fecha:new Date().toISOString(),fichas:fs,rels:rels.filter(r=>ids.has(r.a)&&ids.has(r.b))}))});
+ return{files,n:fs.length}}
+async function publicar(){try{const{files,n}=await armarCatalogo();if(!n){msg="No hay fichas en estado canon para publicar.";lista();return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download=`gtc-wiki-catalogo-${stamp()}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ msg=`Catálogo preparado con ${n} ficha(s). Descomprime el zip y sube su contenido a la carpeta ver de tu repositorio.`}catch(e){msg="No se pudo preparar el catálogo."}lista()}
 let msg="";
 const stamp=()=>new Date().toISOString().slice(0,10);
 const putRaw=x=>{if(db)try{db.transaction("f","readwrite").objectStore("f").put(x)}catch(e){}};
 const respaldo=()=>{let u="";try{u=localStorage.getItem("gtc-bk")||""}catch(e){}const m=msg;msg="";
- return `<section style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px"><h2 style="font-size:1.1rem;margin-bottom:8px">Respaldo</h2><p class="note">${u?`Último respaldo: ${u}.`:"Aún no has exportado ningún respaldo."} Guarda el archivo fuera del navegador (Drive, tu PC): si se borran los datos del navegador, es tu única copia.</p>${m?`<p role="status"><b>${esc(m)}</b></p>`:""}<div class="bar"><button class="pri" data-act="exp">Exportar respaldo</button><label class="btnlike"><input class="vh" type="file" accept=".json,application/json" data-imp="1">Importar respaldo</label></div></section>`};
+ return `<section style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px"><h2 style="font-size:1.1rem;margin-bottom:8px">Respaldo</h2><p class="note">${u?`Último respaldo: ${u}.`:"Aún no has exportado ningún respaldo."} Guarda el archivo fuera del navegador (Drive, tu PC): si se borran los datos del navegador, es tu única copia.</p>${m?`<p role="status"><b>${esc(m)}</b></p>`:""}<div class="bar"><button class="pri" data-act="exp">Exportar respaldo</button><label class="btnlike"><input class="vh" type="file" accept=".json,application/json" data-imp="1">Importar respaldo</label></div><h2 style="font-size:1.1rem;margin:16px 0 8px">Catálogo para amigos</h2><p class="note">Genera un archivo con las fichas en estado <b>canon</b> (${fichas.filter(f=>f.canon==="canon").length} de ${fichas.length}). Las secciones llamadas “Privado” o “Notas privadas” no se incluyen. Descomprímelo y sube su contenido a la carpeta <b>ver</b> de tu repositorio.</p><button data-act="pub">Preparar catálogo</button></section>`};
 async function exportar(){
  try{const blob=new Blob([JSON.stringify({app:"gtc-wiki",v:1,fecha:new Date().toISOString(),fichas,rels},(k,v)=>k==="th"?undefined:v)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`gtc-wiki-respaldo-${stamp()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -217,6 +248,7 @@ function importar(file){const r=new FileReader();r.onload=async()=>{try{const j=
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.imp&&t.files[0]){importar(t.files[0]);t.value=""}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 (async()=>{
+ if(RO){await cargarCatalogo();entrar();return}
  try{db=await open();fichas=await getAll();rels=fichas.filter(x=>x.kind==="rel");fichas=fichas.filter(x=>x.kind!=="rel");if(!fichas.length){fichas=seed();fichas.forEach(save)}}
  catch(e){memOnly=true;db=null;fichas=seed()}
  try{if(!localStorage.getItem("gtc-s2")){seed2().forEach(f=>{fichas.push(f);save(f)});localStorage.setItem("gtc-s2","1")}}catch(e){}
